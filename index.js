@@ -190,7 +190,7 @@ class Challenge {
 		}
 	}
 
-	static async verifyPropagation(challenge, verbose = false, waitFor = 10000, retries = 30) {
+	static async verifyPropagation(challenge, _verbose = false, waitFor = 10000, retries = 30) {
 		const fullRecordName = challenge.dnsPrefix + '.' + challenge.dnsZone;
 		for (let i = 0; i < retries; i++) {
 			try {
@@ -209,9 +209,6 @@ class Challenge {
 			} catch (err) {
 				if (err.code === 'ENODATA' && challenge.removed === true) {
 					return;
-				}
-				if (verbose) {
-					console.log(`DNS not propagated yet for ${fullRecordName}. Checking again in ${waitFor}ms. (Attempt ${i + 1} / ${retries})`);
 				}
 				await delay(waitFor);
 			}
