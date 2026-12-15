@@ -190,7 +190,9 @@ class Challenge {
 		}
 	}
 
-	static async verifyPropagation(challenge, _verbose = false, waitFor = 10000, retries = 30) {
+	static async verifyPropagation(challenge, ...options) {
+		// Preserve the position of the legacy verbose flag for existing callers.
+		const [, waitFor = 10000, retries = 30] = options;
 		const fullRecordName = challenge.dnsPrefix + '.' + challenge.dnsZone;
 		for (let i = 0; i < retries; i++) {
 			try {
